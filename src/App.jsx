@@ -65,6 +65,11 @@ function App() {
             path="/profile"
             element={<ProfilePage />}
           />
+
+          <Route
+            path="/csv"
+            element={<CsvPage />}
+          />
         </Route>
 
         <Route
@@ -72,29 +77,20 @@ function App() {
           element={<Navigate to="/login" replace />}
         />
 
-        <Route path="/archive" 
-        element={<ArchivePage />} 
+        <Route path="/archive"
+        element={<ArchivePage />}
         />
 
-        <Route path="/trash" 
-        element={<TrashPage />} 
-        />
-        
-        <Route path="/labels" 
-        element={<LabelsPage />} 
+        <Route path="/trash"
+        element={<TrashPage />}
         />
 
-        <Route path="/reminders" 
-        element={<RemindersPage />} 
+        <Route path="/labels"
+        element={<LabelsPage />}
         />
 
-        <Route
-          path="/csv"
-          element={
-            <ProtectedRoute>
-              <CsvPage />
-            </ProtectedRoute>
-          }
+        <Route path="/reminders"
+        element={<RemindersPage />}
         />
         
       </Routes>

@@ -115,6 +115,10 @@ function ProfilePage() {
     );
   }
 
+  const isDirty =
+    form.firstName !== (profile.firstName ?? "") ||
+    form.lastName !== (profile.lastName ?? "");
+
   return (
     <main className="profile-page">
       <Link to="/dashboard">Back to Dashboard</Link>
@@ -173,7 +177,7 @@ function ProfilePage() {
             required
           />
 
-          <button type="submit" disabled={saving}>
+          <button type="submit" disabled={saving || !isDirty}>
             {saving ? "Saving..." : "Update Profile"}
           </button>
         </form>
